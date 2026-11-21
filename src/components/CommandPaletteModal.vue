@@ -1,5 +1,6 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { X } from '@lucide/vue'
+import { ref, computed, watch } from 'vue'
 
 const props = defineProps({
   isOpen: Boolean
@@ -8,16 +9,16 @@ const props = defineProps({
 const emit = defineEmits(['close', 'select-section'])
 
 const searchQuery = ref('')
+const dialog = ref(null)
 
 const searchItems = [
-  { id: 'introduction', title: 'Introduction & Profile', category: 'Section', subtitle: 'Overview of Jerold M. Amora, BSIT Cum Laude' },
-  { id: 'education', title: 'Education & Academic Honors', category: 'Education', subtitle: 'Cum Laude at CSU Cabadbaran & CIT Senior High Honors' },
-  { id: 'projects', title: 'Hosted Web Applications & Systems', category: 'Projects', subtitle: 'Live hosted systems, Capstone ML project & Web Applications' },
-  { id: 'skills', title: 'Technical Skills', category: 'Skills', subtitle: 'Vue 3, Laravel 12, Nest.js, PHP, JavaScript, MySQL, Git' },
-  { id: 'certificates', title: 'Certifications', category: 'Certificates', subtitle: 'Meta Coursera JavaScript, Git, Front-End & TESDA NC II' },
-  { id: 'experience', title: 'Work Experience', category: 'Experience', subtitle: 'Intern - MIS Office, CSU Cabadbaran Campus' },
-  { id: 'expertise', title: 'Servicing & Diagnostics', category: 'Expertise', subtitle: 'PC Assembly, OS Installation, TCP/IP Network Diagnostics' },
-  { id: 'contact', title: 'Contact & Connect', category: 'Contact', subtitle: 'Email: jeroldash.amora@gmail.com | Phone: 09243153866' }
+  { id: 'introduction', title: 'Introduction & Profile', category: '00 / Intro', subtitle: 'Jerold M. Amora — Full-Stack Developer & IT Lecturer (CSUCC)' },
+  { id: 'experience', title: 'Work Experience & Academic Service', category: '01 / Experience', subtitle: 'IT Lecturer (Sept 7, 2026 – Present) & MIS Office Intern (486 Hours)' },
+  { id: 'projects', title: 'Deployed Systems & Featured Engineering', category: '02 / Systems', subtitle: 'CSUCC QR Connect (Isolation Forest ML) & FixIT Helpdesk System' },
+  { id: 'stack', title: 'Technical Stack & Systems Expertise', category: '03 / Matrix', subtitle: 'Vue/Nuxt, Laravel, NestJS, Python ML, PostgreSQL, TESDA CSS NC II' },
+  { id: 'education', title: 'Education & Academic Honors', category: '04 / Education', subtitle: 'BSIT Cum Laude (CSU Cabadbaran) & TVL-ICT With Honors (CIT)' },
+  { id: 'certificates', title: 'Certifications & Verifiable Credentials', category: '05 / Credentials', subtitle: 'TESDA CSS NC II, Meta Coursera, Udemy VILT Stack & CSUCC OJT' },
+  { id: 'contact', title: 'Contact & Direct Channels', category: '06 / Contact', subtitle: 'jerold.amora@gmail.com • 0970 676 9293 • Cabadbaran City' }
 ]
 
 const filteredItems = computed(() => {
@@ -30,94 +31,79 @@ const filteredItems = computed(() => {
   )
 })
 
-const selectItem = (id) => {
+watch(() => props.isOpen, (isOpen) => {
+  if (isOpen) {
+    dialog.value.showModal()
+  } else if (dialog.value.open) {
+    dialog.value.close()
+  }
+}, { flush: 'post' })
+
+const selectItem = (event, id) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   emit('select-section', id)
   emit('close')
 }
-
-const handleKeyDown = (e) => {
-  if (e.key === 'Escape') {
-    emit('close')
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeyDown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeyDown)
-})
 </script>
 
 <template>
   <Teleport to="body">
-    <div 
-      v-if="isOpen" 
-      class="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in cursor-pointer"
+    <dialog
+      ref="dialog"
+      class="editorial-dialog mx-auto mt-[min(4rem,10dvh)] sm:mt-[min(6rem,10dvh)] w-[calc(100%_-_2rem)] max-w-xl max-h-[80dvh] bg-[#FAF8F5] text-[#141413] border border-[#141413] rounded-[4px] overflow-hidden"
+      aria-labelledby="quick-jump-title"
+      @cancel.prevent="emit('close')"
       @click.self="emit('close')"
     >
-      <div class="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh] cursor-default">
-        
+      <div class="flex flex-col max-h-[80dvh]">
+        <h2 id="quick-jump-title" class="sr-only">Quick Jump</h2>
+
         <!-- Search Input Bar -->
-        <div class="p-4 border-b border-slate-200 flex items-center gap-3 bg-slate-50">
-          <svg class="w-5 h-5 text-[#0f172a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+        <div class="p-4 border-b border-[#E4E1DA] flex items-center gap-3 bg-[#F2EFE9]">
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Search sections, skills, capstone, certs..."
-            class="w-full bg-transparent text-slate-900 placeholder-slate-400 focus:outline-none text-sm font-sans"
+            placeholder="Jump to section, system, or credential..."
+            aria-label="Search portfolio sections"
+            class="w-full min-w-0 min-h-11 bg-[#FAF8F5] px-3 border border-[#575652] rounded-[4px] text-[#141413] placeholder-[#575652]"
             autofocus
           />
-          <kbd 
-            @click="emit('close')"
-            class="px-2 py-0.5 text-[10px] font-mono text-slate-500 bg-white border border-slate-200 rounded cursor-pointer hover:bg-slate-100"
-          >
-            ESC
-          </kbd>
-        </div>
-
-        <!-- Search Results List -->
-        <div class="p-2 overflow-y-auto divide-y divide-slate-100 space-y-1">
-          <div v-if="filteredItems.length === 0" class="p-6 text-center text-slate-500 text-xs font-mono">
-            No matching results found for "{{ searchQuery }}"
-          </div>
-
           <button
-            v-for="item in filteredItems"
-            :key="item.id"
-            @click="selectItem(item.id)"
-            class="w-full text-left p-3 rounded-xl hover:bg-slate-100 transition-colors flex items-start justify-between gap-3 group cursor-pointer"
+            type="button"
+            @click="emit('close')"
+            class="control control--secondary control--icon"
+            aria-label="Close Quick Jump"
           >
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-[#0f172a] group-hover:text-[#ff2d20] transition-colors">
-                  {{ item.title }}
-                </span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-200 text-slate-700 font-semibold">
-                  {{ item.category }}
-                </span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">
-                {{ item.subtitle }}
-              </p>
-            </div>
-
-            <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0f172a] transition-colors flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
+            <X :size="20" :stroke-width="2" aria-hidden="true" />
           </button>
         </div>
 
+        <!-- Search Results List -->
+        <div class="overflow-y-auto divide-y divide-[#E4E1DA]">
+          <div v-if="filteredItems.length === 0" class="p-6 text-[#575652] editorial-small" role="status">
+            No matching index entry for "{{ searchQuery }}"
+          </div>
+
+          <a
+            v-for="item in filteredItems"
+            :key="item.id"
+            :href="`#${item.id}`"
+            @click="selectItem($event, item.id)"
+            class="control control--tertiary palette-result w-full"
+          >
+            <span class="editorial-meta font-normal">{{ item.category }}</span>
+            <span>{{ item.title }}</span>
+            <span class="editorial-small text-[#575652] font-normal">{{ item.subtitle }}</span>
+          </a>
+        </div>
+
         <!-- Footer -->
-        <div class="px-4 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-mono">
-          <span>Jerold M. Amora Portfolio Search</span>
-          <span>Press ESC to exit</span>
+        <div class="px-4 py-2.5 bg-[#F2EFE9] border-t border-[#E4E1DA] flex flex-wrap items-center justify-between gap-2 editorial-small text-[#575652]">
+          <span>Index Directory &mdash; Jerold M. Amora</span>
+          <span>Press ESC to close</span>
         </div>
 
       </div>
-    </div>
+    </dialog>
   </Teleport>
 </template>

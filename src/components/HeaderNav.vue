@@ -1,7 +1,8 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { Menu, Search, X } from '@lucide/vue'
+import { ref } from 'vue'
 
-const props = defineProps({
+defineProps({
   activeSection: {
     type: String,
     default: 'introduction'
@@ -10,123 +11,129 @@ const props = defineProps({
 
 const emit = defineEmits(['open-search'])
 
-const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
+const menuToggle = ref(null)
 
 const navLinks = [
-  { id: 'introduction', label: 'Intro' },
-  { id: 'education', label: 'Education' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'expertise', label: 'Servicing' },
-  { id: 'contact', label: 'Contact' }
+  { id: 'experience', index: '01', label: 'Experience' },
+  { id: 'projects', index: '02', label: 'Systems' },
+  { id: 'stack', index: '03', label: 'Specifications' },
+  { id: 'education', index: '04', label: 'Education' },
+  { id: 'certificates', index: '05', label: 'Credentials' },
+  { id: 'contact', index: '06', label: 'Contact' }
 ]
 
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 20
+const triggerPrintCV = () => {
+  window.print()
 }
 
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
+const closeMobileMenu = () => {
+  if (isMobileMenuOpen.value) {
+    isMobileMenuOpen.value = false
+    menuToggle.value.focus()
+  }
+}
 </script>
 
 <template>
-  <header
-    class="sticky top-0 z-40 w-full transition-all duration-300 border-b"
-    :class="[
-      isScrolled
-        ? 'bg-white/95 backdrop-blur-md border-slate-200 shadow-md'
-        : 'bg-white/80 backdrop-blur-sm border-slate-200'
-    ]"
-  >
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+  <header class="sticky top-0 z-40 w-full border-b border-[#E4E1DA] bg-[#FAF8F5]" @keydown.esc="closeMobileMenu">
+    <div class="max-w-[1080px] mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-2">
 
-      <!-- Brand Logo (Dark Navy Blue) -->
-      <a href="#introduction" class="flex items-center gap-2.5 flex-shrink-0 group cursor-pointer">
-        <div class="w-8 h-8 rounded-lg bg-[#0f172a] text-white font-bold font-mono text-xs flex items-center justify-center shadow-sm group-hover:bg-[#ff2d20] transition-colors cursor-pointer">
+      <!-- Left: Name & Monogram -->
+      <a href="#introduction" class="flex min-h-11 min-w-0 items-center gap-1 sm:gap-2 group">
+        <span aria-hidden="true" class="editorial-small size-6 sm:size-7 shrink-0 rounded-[4px] bg-[#141413] text-[#FAF8F5] font-semibold flex items-center justify-center group-hover:bg-[#991B1B] editorial-transition">
           JA
-        </div>
-        <div class="flex flex-col">
-          <span class="font-bold text-[#0f172a] text-sm tracking-tight group-hover:text-[#ff2d20] transition-colors cursor-pointer">
+        </span>
+        <div class="flex min-w-0 flex-col">
+          <span class="font-serif font-medium text-[#141413] leading-tight group-hover:text-[#991B1B] editorial-transition">
             Jerold M. Amora
           </span>
-          <span class="text-[10px] text-slate-500 font-mono">Full Stack Web Developer</span>
+          <span class="editorial-small text-[#575652] leading-tight">
+            CSUCC Faculty &bull; Full-Stack
+          </span>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links (Navy Theme) -->
-      <nav class="hidden lg:flex items-center gap-1 font-mono text-xs">
+      <!-- Center: Clean Section Anchor Links (No Pill Backgrounds) -->
+      <nav class="hidden min-[1100px]:flex items-center gap-2" aria-label="Primary Navigation">
         <a
           v-for="link in navLinks"
           :key="link.id"
           :href="`#${link.id}`"
-          class="px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer"
-          :class="[
-            activeSection === link.id
-              ? 'bg-[#0f172a] text-white font-bold shadow-sm'
-              : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100'
-          ]"
+          class="control control--tertiary section-link whitespace-nowrap"
+          :aria-current="activeSection === link.id ? 'location' : undefined"
         >
-          {{ link.label }}
+          <span><span class="editorial-meta font-normal text-[#575652]">{{ link.index }}.</span> {{ link.label }}</span>
         </a>
       </nav>
 
-      <!-- Right Actions: Search Bar & Mobile Menu -->
-      <div class="flex items-center gap-3">
-        <!-- ⌘K Search Button -->
+      <!-- Quick jump and CV -->
+      <div class="flex shrink-0 items-center gap-1 sm:gap-3">
         <button
+          type="button"
           @click="emit('open-search')"
-          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-slate-900 text-xs transition-colors cursor-pointer"
+          aria-keyshortcuts="Control+K Meta+K"
+          aria-haspopup="dialog"
+          class="control control--tertiary max-sm:hidden"
         >
-          <svg class="w-3.5 h-3.5 text-[#0f172a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <span>Search</span>
-          <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-white border border-slate-200 rounded shadow-2xs cursor-pointer">
-            ⌘K
-          </kbd>
+          <Search :size="16" :stroke-width="2" aria-hidden="true" />
+          <span>Quick Jump</span>
         </button>
 
-        <!-- Mobile Menu Trigger Button -->
         <button
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
-          class="lg:hidden p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 cursor-pointer"
+          type="button"
+          @click="triggerPrintCV"
+          class="control control--secondary whitespace-nowrap"
         >
-          <svg class="w-5 h-5 text-[#0f172a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-          </svg>
+          <span>Print / Save CV</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          ref="menuToggle"
+          type="button"
+          @click="isMobileMenuOpen = !isMobileMenuOpen"
+          class="control control--tertiary control--icon min-[1100px]:hidden"
+          aria-label="Toggle Navigation Menu"
+          :aria-expanded="isMobileMenuOpen"
+          aria-controls="mobile-navigation"
+        >
+          <X v-if="isMobileMenuOpen" :size="20" :stroke-width="2" aria-hidden="true" />
+          <Menu v-else :size="20" :stroke-width="2" aria-hidden="true" />
         </button>
       </div>
 
     </div>
 
-    <!-- Mobile Navigation Drawer Menu -->
-    <div
-      v-if="isMobileMenuOpen"
-      class="lg:hidden bg-white border-b border-slate-200 p-4 space-y-2 font-mono text-xs"
+    <!-- Mobile Navigation Drawer -->
+    <nav
+      v-show="isMobileMenuOpen"
+      id="mobile-navigation"
+      aria-label="Mobile navigation"
+      class="min-[1100px]:hidden bg-[#FAF8F5] border-t border-[#E4E1DA] px-4 py-3 space-y-2"
     >
-      <a
-        v-for="link in navLinks"
-        :key="link.id"
-        :href="`#${link.id}`"
-        @click="isMobileMenuOpen = false"
-        class="block px-3 py-2 rounded-lg transition-colors cursor-pointer"
-        :class="[
-          activeSection === link.id
-            ? 'bg-[#0f172a] text-white font-bold'
-            : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
-        ]"
+      <div class="grid grid-cols-2 gap-2">
+        <a
+          v-for="link in navLinks"
+          :key="link.id"
+          :href="`#${link.id}`"
+          @click="isMobileMenuOpen = false"
+          class="control control--tertiary section-link"
+          :aria-current="activeSection === link.id ? 'location' : undefined"
+        >
+          <span><span class="editorial-meta font-normal text-[#575652]">{{ link.index }}.</span> {{ link.label }}</span>
+        </a>
+      </div>
+      <button
+        type="button"
+        class="control control--tertiary sm:hidden"
+        aria-keyshortcuts="Control+K Meta+K"
+        aria-haspopup="dialog"
+        @click="emit('open-search')"
       >
-        {{ link.label }}
-      </a>
-    </div>
-
+        <Search :size="16" :stroke-width="2" aria-hidden="true" />
+        <span>Quick Jump</span>
+      </button>
+    </nav>
   </header>
 </template>
