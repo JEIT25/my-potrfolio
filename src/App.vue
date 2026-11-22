@@ -1,24 +1,16 @@
 <script setup>
 import { Copy, ExternalLink, Mail } from '@lucide/vue'
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import HeaderNav from './components/HeaderNav.vue'
-import CommandPaletteModal from './components/CommandPaletteModal.vue'
 import { profileData } from './data/portfolioData.js'
 
 const activeSection = ref('introduction')
-const isSearchOpen = ref(false)
 const activeCertModal = ref(null)
 const certificateDialog = ref(null)
 const emailCopied = ref(false)
 
 let observer = null
 let copyResetTimer
-
-const handleSectionSelect = async (sectionId) => {
-  activeSection.value = sectionId
-  await nextTick()
-  document.getElementById(sectionId)?.focus({ preventScroll: true })
-}
 
 const openCertById = (certId) => {
   const found = profileData.certificates.find((c) => c.id === certId)
@@ -51,16 +43,7 @@ const copyEmailToClipboard = async () => {
   }
 }
 
-const handleKeydown = (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault()
-    if (!activeCertModal.value && !event.repeat) isSearchOpen.value = !isSearchOpen.value
-  }
-}
-
 onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-
   const sections = document.querySelectorAll('section[id], footer[id]')
   observer = new IntersectionObserver(
     (entries) => {
@@ -70,14 +53,13 @@ onMounted(() => {
         }
       })
     },
-    { rootMargin: '-18% 0px -62% 0px', threshold: 0.05 }
+    { rootMargin: '-18% 0px -50% 0px', threshold: 0.05 }
   )
 
   sections.forEach((sec) => observer.observe(sec))
 })
 
 onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
   clearTimeout(copyResetTimer)
   if (observer) observer.disconnect()
 })
@@ -87,10 +69,7 @@ onUnmounted(() => {
   <div class="min-h-screen bg-[#FAF8F5] text-[#141413] font-sans selection:bg-[#991B1B] selection:text-[#FAF8F5] flex flex-col">
 
     <!-- Minimalist Editorial Top Bar -->
-    <HeaderNav
-      :active-section="activeSection"
-      @open-search="isSearchOpen = true"
-    />
+    <HeaderNav :active-section="activeSection" />
 
     <!-- Centered Editorial Container (max-width: 1080px) -->
     <main class="w-full max-w-[1080px] mx-auto px-4 sm:px-6 flex-1">
@@ -105,11 +84,11 @@ onUnmounted(() => {
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          <!-- Left Column (8 cols): Name, Role, Grounded Bio, CTAs -->
-          <div class="lg:col-span-8 space-y-6">
+          <!-- Center the text against the 350px desktop portrait frame. -->
+          <div class="lg:col-span-8 lg:grid lg:min-h-[350px] lg:content-center">
 
             <!-- Name & Primary Headline / Role -->
-            <div class="space-y-2">
+            <div class="space-y-3">
               <h1 class="editorial-display text-[#141413]">
                 {{ profileData.name }}
               </h1>
@@ -119,18 +98,18 @@ onUnmounted(() => {
             </div>
 
             <!-- Grounded Human Bio Copy -->
-            <p class="editorial-prose text-[#141413]/90">
+            <p class="mt-6 max-w-[46ch] text-pretty font-sans text-lg leading-[1.65] font-normal text-[var(--color-ink)]">
               {{ profileData.bio }}
             </p>
 
             <!-- Primary CTAs -->
-            <div class="pt-2 flex flex-wrap items-center gap-4 sm:gap-6">
-              <a href="#contact" class="control control--primary">
+            <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <a href="#contact" class="control control--primary h-12">
                 <span>Get in Touch</span>
               </a>
 
-              <a href="#projects" class="control control--secondary">
-                <span>Explore Systems</span>
+              <a href="#projects" class="control control--secondary h-12">
+                <span>View Projects</span>
               </a>
 
               <a
@@ -139,13 +118,13 @@ onUnmounted(() => {
                 rel="noopener noreferrer"
                 class="control control--tertiary"
               >
-                <span>GitHub (@JEIT25)</span>
+                <span>GitHub @JEIT25</span>
                 <ExternalLink :size="16" :stroke-width="2" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <!-- Right Column (4 cols): Graduation Portrait with Subtle Editorial Proportions -->
+          <!-- Right Column (4 cols): Portrait with Subtle Editorial Proportions -->
           <div class="lg:col-span-4 flex flex-col items-start lg:items-end">
             <figure class="w-full max-w-[280px] space-y-2.5">
               <div class="relative">
@@ -156,15 +135,25 @@ onUnmounted(() => {
                 ></div>
                 <div class="relative rounded-[6px] overflow-hidden border border-[#141413]/20 bg-[#F2EFE9] aspect-[4/5]">
                   <img
-                    src="/jerold.jpg"
-                    alt="Jerold M. Amora — BSIT Cum Laude Graduation Portrait"
-                    class="w-full h-full object-cover object-center"
+                    src="/hero-portrait.webp"
+                    srcset="/hero-portrait-450.webp 450w, /hero-portrait.webp 900w"
+                    sizes="(max-width: 312px) calc(100vw - 32px), 280px"
+                    width="900"
+                    height="1125"
+                    loading="eager"
+                    fetchpriority="high"
+                    alt="Portrait of Jerold M. Amora in a navy suit and tie"
+                    class="w-full h-full object-cover object-[50%_20%]"
                   />
                 </div>
               </div>
-              <figcaption class="editorial-small pt-1 flex items-center justify-between text-[#575652] border-b border-[#E4E1DA] pb-2">
-                <span>FIG. 01 &mdash; CSUCC '26</span>
-                <span class="text-[#141413] font-medium">BSIT, Cum Laude</span>
+              <figcaption class="@container pt-3.5 text-left before:mb-3.5 before:block before:h-0.5 before:w-7 before:bg-[var(--color-crimson)]">
+                <p class="font-serif text-xl leading-tight font-medium text-[var(--color-ink)]">
+                  IT Graduate and Web Developer
+                </p>
+                <p class="mt-2 font-sans text-[14.5px] leading-[1.55] font-normal text-[var(--color-muted)] @min-[260px]:whitespace-nowrap">
+                  Learn. Adapt. Build practical systems.
+                </p>
               </figcaption>
             </figure>
           </div>
@@ -792,13 +781,6 @@ onUnmounted(() => {
         </div>
       </dialog>
     </Teleport>
-
-    <!-- Command Palette Modal (⌘K) -->
-    <CommandPaletteModal
-      :is-open="isSearchOpen"
-      @close="isSearchOpen = false"
-      @select-section="handleSectionSelect"
-    />
 
   </div>
 </template>

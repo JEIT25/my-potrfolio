@@ -1,7 +1,7 @@
 export const profileData = {
   name: "Jerold M. Amora",
   fullName: "Jerold Micarandayo Amora",
-  role: "Full-Stack Developer & IT Lecturer",
+  role: "Full-Stack Developer",
   degree: "BS in Information Technology",
   honors: "Cum Laude",
   age: 23,
@@ -10,7 +10,7 @@ export const profileData = {
   phone: "0970 676 9293",
   alternatePhone: "09243153866",
   location: "Cabadbaran City, Agusan del Norte, Philippines",
-  bio: "I build practical, production-grade web systems—pairing Vue and Nuxt frontends with Laravel, NestJS, and Python machine learning microservices—while teaching undergraduate Information Technology at Caraga State University - Cabadbaran Campus. Grounded in hands-on computer systems servicing and software engineering, my work bridges classroom theory with real-world deployment.",
+  bio: "I build web systems people can count on, from the Vue and Nuxt screens to the Laravel, NestJS, and Python services behind them.",
 
   socials: [
     { name: "GitHub", url: "https://github.com/JEIT25", handle: "github.com/JEIT25", icon: "Github" },

@@ -209,20 +209,12 @@ html {
   transition: transform var(--motion-time) ease-out;
 }
 
-.control--tertiary:is(:hover, :focus-visible, [aria-current='location']) > span::after {
+.control--tertiary:is(:hover, :focus-visible) > span::after {
   transform: scaleX(1);
 }
 
 .control--tertiary:active {
   color: var(--control-pressed, #651212);
-}
-
-.section-link:not(:is(:hover, :focus-visible, :active, [aria-current])) {
-  color: var(--color-muted);
-}
-
-.section-link:not(:is(:hover, :focus-visible, [aria-current])) > span::after {
-  transform: scaleX(0);
 }
 
 .control--icon {
@@ -238,26 +230,6 @@ html {
 
 .editorial-dialog::backdrop {
   background: rgb(20 20 19 / 75%);
-}
-
-.palette-result {
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.75rem 1rem;
-  text-align: left;
-}
-
-.palette-result:hover {
-  background-color: var(--color-surface);
-}
-
-.palette-result:focus-visible {
-  outline-offset: -3px;
-}
-
-.palette-result > span:not(:nth-child(2))::after {
-  content: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
