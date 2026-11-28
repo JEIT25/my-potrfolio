@@ -1,6 +1,6 @@
 <script setup>
 import { Copy, ExternalLink, Mail } from '@lucide/vue'
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import HeaderNav from './components/HeaderNav.vue'
 import { profileData } from './data/portfolioData.js'
 
@@ -8,6 +8,9 @@ const activeSection = ref('introduction')
 const activeCertModal = ref(null)
 const certificateDialog = ref(null)
 const emailCopied = ref(false)
+const hoveredProgram = shallowRef(null)
+const focusedProgram = shallowRef(null)
+const visibleProgram = computed(() => hoveredProgram.value ?? focusedProgram.value)
 
 let observer = null
 let copyResetTimer
@@ -43,7 +46,15 @@ const copyEmailToClipboard = async () => {
   }
 }
 
+const dismissProgramTooltip = (event) => {
+  if (event.key === 'Escape') {
+    hoveredProgram.value = null
+    focusedProgram.value = null
+  }
+}
+
 onMounted(() => {
+  window.addEventListener('keydown', dismissProgramTooltip)
   const sections = document.querySelectorAll('section[id], footer[id]')
   observer = new IntersectionObserver(
     (entries) => {
@@ -60,6 +71,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  window.removeEventListener('keydown', dismissProgramTooltip)
   clearTimeout(copyResetTimer)
   if (observer) observer.disconnect()
 })
@@ -171,11 +183,8 @@ onUnmounted(() => {
       >
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
 
-          <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
-          <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="editorial-meta editorial-label text-[#991B1B] font-semibold">
-              01 / ACADEMIC &amp; FIELD TENURE
-            </div>
+          <!-- Left Column (4 cols): Sticky Section Heading and Context -->
+          <div class="md:col-span-4 md:sticky md:top-24 space-y-2 before:mb-4 before:block before:h-0.5 before:w-6 before:bg-[var(--color-crimson)]">
             <h2 class="editorial-section text-[#141413]">
               Work Experience &amp; Academic Service
             </h2>
@@ -191,44 +200,37 @@ onUnmounted(() => {
               :key="job.id"
               class="py-8 first:pt-6 md:first:pt-0 last:pb-0 space-y-4"
             >
-              <!-- Top Metadata Row: Monospace Date Range & Active / Hours Badge -->
+              <!-- Top Metadata Row: Monospace Date Range & Hours Badge -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="editorial-meta text-[#575652] font-medium">
                   {{ job.period }}
                 </div>
 
-                <div class="flex items-center gap-2">
-                  <!-- Active Status Badge for CSUCC IT Lecturer -->
-                  <span
-                    v-if="job.isActive"
-                    class="editorial-small inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] bg-[#166534]/10 border border-[#166534]/30 text-[#166534] font-semibold"
-                  >
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#15803D]"></span>
-                    <span>{{ job.status }}</span>
-                  </span>
-
-                  <!-- 486 Hours Badge for MIS Internship -->
-                  <span
-                    v-else-if="job.badge"
-                    class="editorial-small inline-flex items-center px-2.5 py-0.5 rounded-[4px] bg-[#F2EFE9] border border-[#E4E1DA] text-[#141413] font-medium"
-                  >
-                    {{ job.badge }}
-                  </span>
-                </div>
+                <span
+                  v-if="job.badge"
+                  class="editorial-small inline-flex items-center px-2.5 py-0.5 rounded-[4px] bg-[#F2EFE9] border border-[#E4E1DA] text-[#141413] font-medium"
+                >
+                  {{ job.badge }}
+                </span>
               </div>
 
               <!-- Role Title & Institution -->
-              <div class="space-y-1">
+              <div class="space-y-1.5">
                 <h3 class="editorial-title text-[#141413]">
                   {{ job.role }}
                 </h3>
-                <p class="editorial-prose text-[#991B1B] font-medium">
-                  {{ job.company }} &bull; <span class="text-[#575652]">{{ job.department }}</span>
-                </p>
+                <div class="space-y-0.5">
+                  <p class="text-balance font-sans text-[15px] leading-[1.4] font-semibold text-[var(--color-crimson)]">
+                    {{ job.organization }}
+                  </p>
+                  <p v-if="job.unit" class="text-balance font-sans text-sm leading-[1.5] font-normal text-[var(--color-muted)]">
+                    {{ job.unit }}
+                  </p>
+                </div>
               </div>
 
               <!-- Concise Editorial Overview -->
-              <p class="editorial-prose text-[#575652]">
+              <p class="editorial-prose text-[#575652]" :class="{ 'text-pretty': job.id === 'csucc-lecturer' }">
                 {{ job.summary }}
               </p>
 
@@ -243,6 +245,35 @@ onUnmounted(() => {
                   <span>{{ bullet }}</span>
                 </li>
               </ul>
+
+              <div v-if="job.programs?.length" class="editorial-meta relative flex flex-wrap items-center gap-1.5">
+                <span aria-hidden="true" class="mr-1 text-[#575652]">Programs Handled</span>
+                <span
+                  v-for="program in job.programs"
+                  :key="program.code"
+                  class="inline-flex"
+                  @pointerenter="hoveredProgram = program"
+                  @pointerleave="hoveredProgram = null"
+                >
+                  <span
+                    tabindex="0"
+                    :aria-describedby="`program-${job.id}-${program.code}`"
+                    class="program-tag px-2.5 py-1 rounded-[3px] bg-[#F2EFE9] border border-[#E4E1DA] text-[#141413] font-medium"
+                    @focus="focusedProgram = program"
+                    @blur="focusedProgram = null"
+                  >
+                    {{ program.code }}
+                  </span>
+                  <span
+                    :id="`program-${job.id}-${program.code}`"
+                    role="tooltip"
+                    class="program-tooltip"
+                    :class="{ 'program-tooltip--visible': visibleProgram === program }"
+                  >
+                    <span class="program-tooltip-text">{{ program.name }}</span>
+                  </span>
+                </span>
+              </div>
 
               <!-- Subtle Inline Certificate Trigger (Replaces the bulky duplicate OJT image card) -->
               <div v-if="job.certificateId" class="pt-2">
@@ -784,3 +815,58 @@ onUnmounted(() => {
 
   </div>
 </template>
+
+<style scoped>
+.program-tag {
+  cursor: help;
+}
+
+.program-tag:focus-visible {
+  outline: 2px solid var(--color-crimson);
+  outline-offset: 2px;
+}
+
+.program-tooltip {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  padding-block-start: 0.375rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-3px);
+  transition:
+    opacity var(--motion-time) ease-out,
+    transform var(--motion-time) ease-out,
+    visibility 0s linear var(--motion-time);
+}
+
+.program-tooltip--visible {
+  z-index: 11;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.program-tooltip-text {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 22rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--control-radius);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font: var(--weight-normal) var(--type-small)/1.5 var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-tooltip {
+    transform: none;
+    transition: none;
+  }
+}
+</style>

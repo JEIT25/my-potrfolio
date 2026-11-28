@@ -23,34 +23,36 @@ export const profileData = {
     {
       id: "csucc-lecturer",
       role: "Information Technology Lecturer",
-      company: "Caraga State University - Cabadbaran Campus",
-      department: "College of Engineering and Information Technology (CEIT)",
+      organization: "Caraga State University, Cabadbaran Campus",
+      unit: "College of Engineering and Information Technology (CEIT)",
       period: "Sept 7, 2026 – Present",
-      status: "Active",
-      isActive: true,
       location: "Cabadbaran City, Agusan del Norte",
-      summary: "Delivering undergraduate IT instruction, designing hands-on laboratory curricula, mentoring capstone/software engineering projects, and bridging academic theory with modern full-stack development workflows.",
+      summary: "Delivers undergraduate instruction in information technology, equipping students from business, hospitality, and engineering programs with the digital competencies required in a technology-driven world. Responsible for the design of course syllabi, laboratory instruction, and academic assessment.",
       responsibilities: [
-        "Deliver undergraduate Information Technology lectures and laboratory instruction across software engineering, web systems, and core computing subjects.",
-        "Design practical, industry-aligned laboratory exercises and coding modules that bridge foundational IT theory with modern full-stack development workflows (Vue, Laravel, NestJS, relational databases).",
-        "Mentor student development teams on capstone systems architecture, code quality, database modeling, and production cloud deployment."
+        "Design and implement syllabi for seven sections of Living in the IT Era.",
+        "Plan and administer laboratory activities and assessments that develop students' practical information technology skills.",
+        "Manage academic records and coursework documentation, and apply Outcomes-Based Education (OBE) criteria to student grading across all sections."
+      ],
+      programs: [
+        { code: "BSBA-MM", name: "Bachelor of Science in Business Administration major in Marketing Management" },
+        { code: "BSBA-HRM", name: "Bachelor of Science in Business Administration major in Human Resource Management" },
+        { code: "BSHM", name: "Bachelor of Science in Hospitality Management" },
+        { code: "BSEE", name: "Bachelor of Science in Electrical Engineering" }
       ]
     },
     {
       id: "csucc-mis-intern",
       role: "MIS Office Intern (On-the-Job Training)",
-      company: "Caraga State University - Cabadbaran Campus",
-      department: "Management Information System (MIS) Office",
+      organization: "Caraga State University, Cabadbaran Campus",
+      unit: "Management Information System (MIS) Office",
       period: "August 2025 – December 2025",
       badge: "486 Hours Completed",
-      isActive: false,
       location: "Cabadbaran City, Agusan del Norte",
       certificateId: "cert-mis-ojt",
-      summary: "Maintained campus-wide hardware and software infrastructure, performed server disassembly/maintenance, structured network cabling, and provided technical operations support for university events.",
+      summary: "Maintained campus-wide hardware and software infrastructure, performed computer hardware disassembly and maintenance, OS and software installation, structured network cabling, and provided technical operations support for university events.",
       responsibilities: [
         "Maintained campus-wide hardware and software infrastructure across administrative and academic offices, resolving workstation and OS deployment issues.",
-        "Performed server disassembly, preventive hardware maintenance, and structured LAN cabling diagnostics to sustain reliable campus network connectivity.",
-        "Provided on-site technical operations support and systems readiness for major university events and MIS administrative workflows."
+        "Responded to service requests from campus offices, performing computer hardware disassembly and preventive maintenance, OS and software installation, and structured LAN cabling diagnostics to keep campus network connectivity reliable."
       ]
     }
   ],
