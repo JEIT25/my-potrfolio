@@ -49,10 +49,9 @@ export const profileData = {
       badge: "486 Hours Completed",
       location: "Cabadbaran City, Agusan del Norte",
       certificateId: "cert-mis-ojt",
-      summary: "Maintained campus-wide hardware and software infrastructure, performed computer hardware disassembly and maintenance, OS and software installation, structured network cabling, and provided technical operations support for university events.",
+      summary: "Part of the Management Information System Office team dispatched to campus offices on request, providing on-site IT support during on-the-job training.",
       responsibilities: [
-        "Maintained campus-wide hardware and software infrastructure across administrative and academic offices, resolving workstation and OS deployment issues.",
-        "Responded to service requests from campus offices, performing computer hardware disassembly and preventive maintenance, OS and software installation, and structured LAN cabling diagnostics to keep campus network connectivity reliable."
+        "Responded to office requests for IT support, installing operating systems and software, resolving workstation issues, performing hardware disassembly and preventive maintenance, and running structured LAN cabling diagnostics."
       ]
     }
   ],
@@ -60,26 +59,24 @@ export const profileData = {
   projects: [
     {
       id: "capstone-attendance",
-      index: "SYS-01",
-      systemName: "CSUCC QR Connect (Capstone System)",
-      category: "Capstone System & ML Microservice",
+      systemName: "CSUCC QR Connect",
+      category: "College Capstone Project",
       url: "https://csucc-qr-connect-frontend-neon.vercel.app/",
       repoUrl: "https://github.com/JEIT25",
       tech: ["Nuxt (Vue)", "NestJS API", "Python Flask (Isolation Forest)", "PostgreSQL", "Tailwind CSS"],
       problemSolved: "Eliminates proxy attendance fraud ('buddy punching') and manual roll-call bottlenecks in university classrooms and campus-wide assemblies.",
       architectureSummary: "Decoupled 3-tier architecture pairing a reactive Nuxt/Vue scanner client and NestJS REST API with an asynchronous Python Flask Isolation Forest microservice that evaluates Haversine geolocation distance, scan velocity, and device-fingerprint frequencies in real time.",
-      description: "An intelligent attendance monitoring system built for CSU Cabadbaran Campus supporting configurable two-way QR workflows (instructor batch-scanning and student self-scanning) backed by real-time machine learning anomaly detection and automated audit exports."
+      description: "An intelligent attendance monitoring system built for CSU Cabadbaran Campus supporting configurable two-way QR workflows (instructor batch-scanning and student self-scanning) backed by real-time machine learning anomaly detection. It generates attendance and anomaly reports in the school's existing document formats."
     },
     {
       id: "mis-support-portal",
-      index: "SYS-02",
       systemName: "Smart IT Helpdesk & Support System (FixIT)",
-      category: "Full-Stack Enterprise Web Application",
+      category: "Full-Stack Web Application",
       url: "https://frontend-it-helpdesk-ticketing-syst.vercel.app/",
       repoUrl: "https://github.com/JEIT25",
       tech: ["Vue 3", "Laravel REST API", "PostgreSQL", "Pinia", "Tailwind CSS"],
       problemSolved: "Replaces fragmented, untracked walk-in and chat-based IT support requests with an auditable, role-governed ticketing workflow.",
-      architectureSummary: "SPA frontend engineered with Vue 3 Composition API and Pinia state management communicating with a stateless Laravel REST API, enforcing strict Role-Based Access Control (Employees, IT Agents, Administrators) and a 6-stage state machine for ticket resolution.",
+      architectureSummary: "SPA frontend built with Vue 3 Composition API and Pinia state management communicating with a stateless Laravel REST API, enforcing strict Role-Based Access Control (Employees, IT Agents, Administrators) and a 6-stage state machine for ticket resolution.",
       description: "A structured, role-aware IT helpdesk platform featuring a 6-stage automated ticket status lifecycle, priority SLA categorization, 10MB diagnostic file attachments, and internal technician notes."
     }
   ],
@@ -107,7 +104,7 @@ export const profileData = {
       index: "04",
       domain: "Hardware & Network Engineering",
       caption: "Physical infrastructure servicing, diagnostics & structured cabling",
-      items: ["PC Assembly & Diagnostics", "OS Deployment (Windows / Linux)", "Server Disassembly & Maintenance", "LAN Structured Cabling (TCP/IP, DHCP, DNS)", "TESDA CSS NC II Certified"]
+      items: ["PC Assembly & Diagnostics", "OS Deployment (Windows / Linux)", "Computer Hardware Disassembly", "LAN Structured Cabling (TCP/IP, DHCP, DNS)", "TESDA CSS NC II Certified"]
     }
   ],
 
@@ -148,7 +145,7 @@ export const profileData = {
       issuer: "CSUCC MIS Office",
       fullIssuer: "Management Information System Office • Caraga State University (CSUCC)",
       title: "On-the-Job Training (OJT) Certificate of Completion",
-      competency: "Server Maintenance, Network Cabling & Campus IT Operations (486 Hours)",
+      competency: "OS and Software Installation, Hardware Servicing, Network Cabling & Campus IT Support (486 Hours)",
       verifyUrl: "Official CSUCC MIS Office Record (486 Hours)",
       imagePath: "/certificates/cert-mis-ojt.png",
       description: "Completed 486 hours of practical training at the MIS Office, CSU Cabadbaran Campus under SIP Coordinator Engr. Ian Lester A. Romero, MIS Head Ryan O. Cuarez, MSIT, IT Chairperson Mary June M. Palima, MSIT, and Dean Engr. Blondie T. Sanchez."

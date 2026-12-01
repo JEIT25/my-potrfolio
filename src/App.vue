@@ -78,7 +78,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#FAF8F5] text-[#141413] font-sans selection:bg-[#991B1B] selection:text-[#FAF8F5] flex flex-col">
+  <div class="min-h-screen bg-[#FAF8F5] text-[#141413] font-sans selection:bg-[#991B1B] selection:text-[#FAF8F5] flex flex-col [counter-reset:portfolio-section]">
 
     <!-- Minimalist Editorial Top Bar -->
     <HeaderNav :active-section="activeSection" />
@@ -184,12 +184,13 @@ onUnmounted(() => {
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
 
           <!-- Left Column (4 cols): Sticky Section Heading and Context -->
-          <div class="md:col-span-4 md:sticky md:top-24 space-y-2 before:mb-4 before:block before:h-0.5 before:w-6 before:bg-[var(--color-crimson)]">
+          <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
+            <div class="section-label">Experience</div>
             <h2 class="editorial-section text-[#141413]">
               Work Experience &amp; Academic Service
             </h2>
-            <p class="editorial-prose text-[#575652]">
-              University faculty instruction and campus IT systems operations at Caraga State University.
+            <p class="editorial-prose text-[#575652] text-balance">
+              Lecturer and former IT support intern at Caraga State University Cabadbaran campus
             </p>
           </div>
 
@@ -293,7 +294,7 @@ onUnmounted(() => {
       </section>
 
       <!-- =========================================================
-           02 / DEPLOYED SYSTEMS & FEATURED ENGINEERING
+           PROJECTS
       ========================================================== -->
       <section
         id="projects"
@@ -304,14 +305,12 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="editorial-meta editorial-label text-[#991B1B] font-semibold">
-              02 / PRODUCTION SYSTEMS
-            </div>
-            <h2 class="editorial-section text-[#141413]">
-              Deployed Systems &amp; Featured Engineering
+            <div class="section-label">Projects</div>
+            <h2 class="editorial-section text-[#141413] md:max-lg:-me-4">
+              Built Systems &amp; Featured Engineering
             </h2>
-            <p class="editorial-prose text-[#575652]">
-              Full-stack web platforms and machine learning microservices engineered for campus and enterprise workflows.
+            <p class="editorial-prose text-[#575652] md:max-lg:text-balance">
+              Full-stack web platforms and machine learning microservices built for campus and enterprise workflows.
             </p>
           </div>
 
@@ -324,14 +323,8 @@ onUnmounted(() => {
             >
               <!-- Case Study Header -->
               <div class="space-y-1.5">
-                <div class="editorial-meta flex flex-wrap items-center justify-between gap-2">
-                  <span class="editorial-label text-[#991B1B] font-semibold">
-                    {{ project.index }} &mdash; {{ project.category }}
-                  </span>
-                  <span class="inline-flex items-center gap-1.5 text-[#15803D] font-medium">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#15803D]"></span>
-                    <span>Production Deployment</span>
-                  </span>
+                <div class="editorial-small font-medium text-[var(--color-muted)]">
+                  {{ project.category }}
                 </div>
 
                 <h3 class="editorial-title text-[#141413]">
@@ -340,7 +333,7 @@ onUnmounted(() => {
               </div>
 
               <!-- Overview Paragraph -->
-              <p class="editorial-prose text-[#141413]">
+              <p class="editorial-prose text-[#141413] max-sm:text-pretty">
                 {{ project.description }}
               </p>
 
@@ -350,7 +343,7 @@ onUnmounted(() => {
                   <div class="editorial-meta editorial-label text-[#991B1B] font-semibold">
                     Problem Solved
                   </div>
-                  <p class="editorial-prose text-[#141413]/90">
+                  <p class="editorial-prose text-[#141413]/90 text-balance">
                     {{ project.problemSolved }}
                   </p>
                 </div>
@@ -359,7 +352,7 @@ onUnmounted(() => {
                   <div class="editorial-meta editorial-label text-[#575652] font-semibold">
                     System Architecture
                   </div>
-                  <p class="editorial-prose text-[#141413]/90">
+                  <p class="editorial-prose text-[#141413]/90" :class="{ 'text-pretty md:max-lg:-me-1': project.id === 'mis-support-portal' }">
                     {{ project.architectureSummary }}
                   </p>
                 </div>
@@ -417,9 +410,7 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="editorial-meta editorial-label text-[#991B1B] font-semibold">
-              03 / SPECIFICATION MATRIX
-            </div>
+            <div class="section-label">Specification Matrix</div>
             <h2 class="editorial-section text-[#141413]">
               Technical Stack &amp; Systems Expertise
             </h2>
@@ -474,9 +465,7 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="editorial-meta editorial-label text-[#991B1B] font-semibold">
-              04 / ACADEMIC FOUNDATION
-            </div>
+            <div class="section-label">Academic Foundation</div>
             <h2 class="editorial-section text-[#141413]">
               Education &amp; Academic Honors
             </h2>
@@ -529,9 +518,7 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="editorial-meta editorial-label text-[#991B1B] font-semibold">
-              05 / VERIFIABLE CREDENTIALS
-            </div>
+            <div class="section-label">Verifiable Credentials</div>
             <h2 class="editorial-section text-[#141413]">
               Certifications &amp; Credentials Ledger
             </h2>
@@ -571,10 +558,10 @@ onUnmounted(() => {
                   <h3 class="editorial-title text-[#141413]">
                     {{ cert.title }}
                   </h3>
-                  <p class="editorial-prose text-[#575652]">
+                  <p class="editorial-prose text-[#575652]" :class="{ 'text-pretty': cert.id === 'cert-mis-ojt' }">
                     {{ cert.competency }}
                   </p>
-                  <p class="editorial-prose mt-2 text-[#575652]">
+                  <p class="editorial-prose mt-2 text-[#575652]" :class="{ 'text-pretty': cert.id === 'cert-mis-ojt' }">
                     {{ cert.description }}
                   </p>
                 </div>
@@ -602,7 +589,7 @@ onUnmounted(() => {
                     <span>Verify Official Record</span>
                     <ExternalLink :size="16" :stroke-width="2" aria-hidden="true" />
                   </a>
-                  <span v-else class="editorial-small text-[#575652] sm:text-right">
+                  <span v-else class="editorial-small text-[#575652] sm:text-right" :class="{ 'text-pretty sm:-ml-3': cert.id === 'cert-mis-ojt' }">
                     {{ cert.verifyUrl }}
                   </span>
                 </div>
@@ -628,9 +615,7 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Section Index + Title -->
           <div class="md:col-span-4 space-y-2">
-            <div class="editorial-meta editorial-label text-[#FAF8F5]/60 font-semibold">
-              06 / DIRECT CHANNELS
-            </div>
+            <div class="section-label">Direct Channels</div>
             <h2 class="editorial-section text-[#FAF8F5]">
               Contact &amp; Inquiries
             </h2>
