@@ -187,7 +187,7 @@ onUnmounted(() => {
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
             <div class="section-label">Experience</div>
             <h2 class="editorial-section text-[#141413]">
-              Work Experience &amp; Academic Service
+              Work Experience
             </h2>
             <p class="editorial-prose text-[#575652] text-balance">
               Lecturer and former IT support intern at Caraga State University Cabadbaran campus
@@ -201,17 +201,20 @@ onUnmounted(() => {
               :key="job.id"
               class="py-8 first:pt-6 md:first:pt-0 last:pb-0 space-y-4"
             >
-              <!-- Top Metadata Row: Monospace Date Range & Hours Badge -->
-              <div class="flex flex-wrap items-center justify-between gap-2">
+              <!-- Top Metadata Row: Date Range and Duration or Hours -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-2"
+                :class="{ 'max-sm:flex-col max-sm:items-start max-sm:gap-1': job.duration }"
+              >
                 <div class="editorial-meta text-[#575652] font-medium">
                   {{ job.period }}
                 </div>
 
                 <span
-                  v-if="job.badge"
+                  v-if="job.duration || job.badge"
                   class="editorial-small inline-flex items-center px-2.5 py-0.5 rounded-[4px] bg-[#F2EFE9] border border-[#E4E1DA] text-[#141413] font-medium"
                 >
-                  {{ job.badge }}
+                  {{ job.duration || job.badge }}
                 </span>
               </div>
 
@@ -307,10 +310,10 @@ onUnmounted(() => {
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
             <div class="section-label">Projects</div>
             <h2 class="editorial-section text-[#141413] md:max-lg:-me-4">
-              Built Systems &amp; Featured Engineering
+              Systems I Have Built
             </h2>
             <p class="editorial-prose text-[#575652] md:max-lg:text-balance">
-              Full-stack web platforms and machine learning microservices built for campus and enterprise workflows.
+              Web-based systems built for campus attendance monitoring and IT support.
             </p>
           </div>
 
@@ -343,7 +346,7 @@ onUnmounted(() => {
                   <div class="editorial-meta editorial-label text-[#991B1B] font-semibold">
                     Problem Solved
                   </div>
-                  <p class="editorial-prose text-[#141413]/90 text-balance">
+                  <p class="editorial-prose text-[#141413]/90 text-pretty">
                     {{ project.problemSolved }}
                   </p>
                 </div>
@@ -399,7 +402,7 @@ onUnmounted(() => {
       </section>
 
       <!-- =========================================================
-           03 / TECHNICAL STACK & SYSTEMS EXPERTISE (Specification Matrix)
+           03 / TECHNICAL SKILLS
       ========================================================== -->
       <section
         id="stack"
@@ -410,12 +413,12 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="section-label">Specification Matrix</div>
+            <div class="section-label">Skills</div>
             <h2 class="editorial-section text-[#141413]">
-              Technical Stack &amp; Systems Expertise
+              Technical Skills
             </h2>
-            <p class="editorial-prose text-[#575652]">
-              Consolidated capabilities across software architecture, machine learning, cloud deployment, and physical hardware servicing.
+            <p class="editorial-prose text-[#575652] text-balance">
+              Tools and technologies I use for web development, machine learning, hosting, and computer hardware servicing.
             </p>
           </div>
 
@@ -423,17 +426,14 @@ onUnmounted(() => {
           <div class="md:col-span-8 divide-y divide-[#E4E1DA] border-t md:border-t-0 border-[#E4E1DA]">
             <div
               v-for="row in profileData.specificationMatrix"
-              :key="row.index"
+              :key="row.domain"
               class="py-6 first:pt-6 md:first:pt-0 last:pb-0 space-y-3"
             >
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <div class="flex items-baseline gap-2.5">
-                  <span class="editorial-meta text-[#991B1B] font-semibold">{{ row.index }}.</span>
-                  <h3 class="editorial-title text-[#141413]">
-                    {{ row.domain }}
-                  </h3>
-                </div>
-                <span class="editorial-small text-[#575652] font-normal">
+                <h3 class="editorial-title text-[#141413] sm:shrink-0">
+                  {{ row.domain }}
+                </h3>
+                <span class="editorial-small text-[#575652] font-normal text-pretty">
                   {{ row.caption }}
                 </span>
               </div>
@@ -465,12 +465,12 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="section-label">Academic Foundation</div>
-            <h2 class="editorial-section text-[#141413]">
-              Education &amp; Academic Honors
+            <div class="section-label">Education</div>
+            <h2 class="editorial-section text-[#141413] md:max-lg:-me-7">
+              Academic Background
             </h2>
             <p class="editorial-prose text-[#575652]">
-              Undergraduate computing degree and technical-vocational systems servicing background.
+              An undergraduate IT degree and technical-vocational training in computer systems servicing.
             </p>
           </div>
 
@@ -497,7 +497,7 @@ onUnmounted(() => {
                 </p>
               </div>
 
-              <p class="editorial-prose text-[#141413]/85 pt-1">
+              <p class="editorial-prose text-[#141413]/85 pt-1 text-pretty">
                 {{ edu.details }}
               </p>
             </article>
@@ -518,12 +518,12 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Sticky Section Index + Title + Context -->
           <div class="md:col-span-4 md:sticky md:top-24 space-y-2">
-            <div class="section-label">Verifiable Credentials</div>
+            <div class="section-label">Certifications</div>
             <h2 class="editorial-section text-[#141413]">
-              Certifications &amp; Credentials Ledger
+              Credentials and Training
             </h2>
-            <p class="editorial-prose text-[#575652]">
-              National certifications, industry course verifications, and official training records. Use Preview Certificate to inspect the original document.
+            <p class="editorial-prose text-[#575652] text-balance">
+              National certification, online course certificates, and official training records. Select Preview Certificate to view the original document.
             </p>
           </div>
 
@@ -531,9 +531,9 @@ onUnmounted(() => {
           <div class="md:col-span-8 border-t border-[#141413]">
             <!-- Desktop Column Headers -->
             <div class="editorial-meta editorial-label hidden sm:grid sm:grid-cols-12 gap-4 py-2.5 border-b border-[#E4E1DA] text-[#575652]">
-              <div class="col-span-3">Year / Issuer</div>
-              <div class="col-span-6">Credential &amp; Core Competency</div>
-              <div class="col-span-3 text-right">Document Proof</div>
+              <div class="col-span-3 text-balance">Issuer and Date</div>
+              <div class="col-span-6">Credential</div>
+              <div class="col-span-3 text-right">Document</div>
             </div>
 
             <!-- Credential Rows -->
@@ -543,12 +543,12 @@ onUnmounted(() => {
                 :key="cert.id"
                 class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start"
               >
-                <!-- Col 1: Year / Issuer -->
+                <!-- Col 1: Issuer and Date -->
                 <div class="sm:col-span-3 flex sm:flex-col items-baseline justify-between sm:justify-start gap-2">
                   <span class="editorial-small font-semibold text-[#141413]">
                     {{ cert.issuer }}
                   </span>
-                  <span class="editorial-meta text-[#575652]">
+                  <span class="editorial-meta text-[#575652] text-balance">
                     {{ cert.date }}
                   </span>
                 </div>
@@ -558,10 +558,10 @@ onUnmounted(() => {
                   <h3 class="editorial-title text-[#141413]">
                     {{ cert.title }}
                   </h3>
-                  <p class="editorial-prose text-[#575652]" :class="{ 'text-pretty': cert.id === 'cert-mis-ojt' }">
+                  <p class="editorial-prose text-[#575652]" :class="cert.id === 'cert-mis-ojt' ? 'text-pretty' : 'text-balance'">
                     {{ cert.competency }}
                   </p>
-                  <p class="editorial-prose mt-2 text-[#575652]" :class="{ 'text-pretty': cert.id === 'cert-mis-ojt' }">
+                  <p class="editorial-prose mt-2 text-[#575652] text-pretty">
                     {{ cert.description }}
                   </p>
                 </div>
@@ -615,12 +615,12 @@ onUnmounted(() => {
 
           <!-- Left Column (4 cols): Section Index + Title -->
           <div class="md:col-span-4 space-y-2">
-            <div class="section-label">Direct Channels</div>
-            <h2 class="editorial-section text-[#FAF8F5]">
-              Contact &amp; Inquiries
+            <div class="section-label">Contact</div>
+            <h2 class="editorial-section text-[#FAF8F5] md:max-lg:-me-4">
+              Contact Information
             </h2>
-            <p class="editorial-prose text-[#FAF8F5]/70">
-              Available for full-stack engineering roles, software consulting, and academic collaboration.
+            <p class="editorial-prose text-[#FAF8F5]/70 text-balance">
+              Open to full-stack development roles, consulting work, and academic collaboration.
             </p>
           </div>
 
@@ -631,7 +631,7 @@ onUnmounted(() => {
               <!-- Email with Direct Copy-to-Clipboard -->
               <div class="space-y-1.5">
                 <div class="editorial-meta editorial-label text-[#FAF8F5]/60">
-                  Electronic Mail
+                  Email
                 </div>
                 <div class="text-[#FAF8F5] font-medium break-all">
                   {{ profileData.email }}
@@ -651,30 +651,15 @@ onUnmounted(() => {
                     class="control control--tertiary"
                   >
                     <Mail :size="16" :stroke-width="2" aria-hidden="true" />
-                    <span>Mail Client</span>
+                    <span>Send Email</span>
                   </a>
                 </div>
-              </div>
-
-              <!-- Phone -->
-              <div class="space-y-1.5">
-                <div class="editorial-meta editorial-label text-[#FAF8F5]/60">
-                  Direct Telephone / SMS
-                </div>
-                <div class="text-[#FAF8F5] font-medium">
-                  <a :href="`tel:${profileData.phone.replace(/\s+/g, '')}`" class="control control--tertiary">
-                    <span>{{ profileData.phone }}</span>
-                  </a>
-                </div>
-                <p class="editorial-prose text-[#FAF8F5]/60">
-                  Alt: {{ profileData.alternatePhone }} (Philippines, UTC+8)
-                </p>
               </div>
 
               <!-- LinkedIn & GitHub -->
               <div class="space-y-1.5">
                 <div class="editorial-meta editorial-label text-[#FAF8F5]/60">
-                  Professional Networks
+                  Profiles
                 </div>
                 <div class="space-y-1">
                   <div>
@@ -703,16 +688,13 @@ onUnmounted(() => {
               </div>
 
               <!-- Location -->
-              <div class="space-y-1.5">
+              <div class="space-y-1.5 sm:col-span-2">
                 <div class="editorial-meta editorial-label text-[#FAF8F5]/60">
-                  Base Location &amp; Institution
+                  Location
                 </div>
                 <div class="text-[#FAF8F5] font-medium">
                   {{ profileData.location }}
                 </div>
-                <p class="editorial-prose text-[#FAF8F5]/60">
-                  Caraga State University &ndash; Cabadbaran Campus
-                </p>
               </div>
 
             </div>
@@ -720,7 +702,6 @@ onUnmounted(() => {
             <!-- Colophon -->
             <div class="editorial-small flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[#FAF8F5]/60">
               <span>&copy; 2026 Jerold M. Amora. All rights reserved.</span>
-              <span>Set in Newsreader, Plus Jakarta Sans &amp; JetBrains Mono.</span>
             </div>
           </div>
 

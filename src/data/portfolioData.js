@@ -7,10 +7,8 @@ export const profileData = {
   age: 23,
   email: "jerold.amora@gmail.com",
   alternateEmail: "jeroldash.amora@gmail.com",
-  phone: "0970 676 9293",
-  alternatePhone: "09243153866",
-  location: "Cabadbaran City, Agusan del Norte, Philippines",
-  bio: "I build web systems people can count on, from the Vue and Nuxt screens to the Laravel, NestJS, and Python services behind them.",
+  location: "Philippines",
+  bio: "I build web systems people can count on, from the pages they see to the services that keep them running.",
 
   socials: [
     { name: "GitHub", url: "https://github.com/JEIT25", handle: "github.com/JEIT25", icon: "Github" },
@@ -25,7 +23,8 @@ export const profileData = {
       role: "Information Technology Lecturer",
       organization: "Caraga State University, Cabadbaran Campus",
       unit: "College of Engineering and Information Technology (CEIT)",
-      period: "Sept 7, 2026 – Present",
+      period: "September 7, 2026 – December 31, 2026",
+      duration: "3 months, 25 days",
       location: "Cabadbaran City, Agusan del Norte",
       summary: "Delivers undergraduate instruction in information technology, equipping students from business, hospitality, and engineering programs with the digital competencies required in a technology-driven world. Responsible for the design of course syllabi, laboratory instruction, and academic assessment.",
       responsibilities: [
@@ -64,64 +63,60 @@ export const profileData = {
       url: "https://csucc-qr-connect-frontend-neon.vercel.app/",
       repoUrl: "https://github.com/JEIT25",
       tech: ["Nuxt (Vue)", "NestJS API", "Python Flask (Isolation Forest)", "PostgreSQL", "Tailwind CSS"],
-      problemSolved: "Eliminates proxy attendance fraud ('buddy punching') and manual roll-call bottlenecks in university classrooms and campus-wide assemblies.",
-      architectureSummary: "Decoupled 3-tier architecture pairing a reactive Nuxt/Vue scanner client and NestJS REST API with an asynchronous Python Flask Isolation Forest microservice that evaluates Haversine geolocation distance, scan velocity, and device-fingerprint frequencies in real time.",
-      description: "An intelligent attendance monitoring system built for CSU Cabadbaran Campus supporting configurable two-way QR workflows (instructor batch-scanning and student self-scanning) backed by real-time machine learning anomaly detection. It generates attendance and anomaly reports in the school's existing document formats."
+      problemSolved: "Stops proxy attendance, where one person scans for another or a student scans from outside the room. When students scan on their own phones, a location check confirms they are within 25 meters of the instructor. QR scanning also replaces slow manual roll calls in classrooms and campus events.",
+      architectureSummary: "Three parts work together: a scanning page on the student's phone, a main system that manages accounts and saves attendance, and a separate checker that decides whether each scan is genuine. For every student self-scan, the checker measures how far the student is from the instructor and whether the same phone has already been used for another student. Genuine scans are saved right away. Suspicious ones are blocked and logged for review.",
+      description: "An attendance monitoring system built for Caraga State University, Cabadbaran Campus. Instructors can scan student QR codes, or students can scan a class QR code themselves, and a machine learning model flags suspicious scans. It generates attendance and anomaly reports in the school's existing document formats."
     },
     {
       id: "mis-support-portal",
-      systemName: "Smart IT Helpdesk & Support System (FixIT)",
+      systemName: "FixIT: Helpdesk and Support System",
       category: "Full-Stack Web Application",
       url: "https://frontend-it-helpdesk-ticketing-syst.vercel.app/",
       repoUrl: "https://github.com/JEIT25",
       tech: ["Vue 3", "Laravel REST API", "PostgreSQL", "Pinia", "Tailwind CSS"],
-      problemSolved: "Replaces fragmented, untracked walk-in and chat-based IT support requests with an auditable, role-governed ticketing workflow.",
-      architectureSummary: "SPA frontend built with Vue 3 Composition API and Pinia state management communicating with a stateless Laravel REST API, enforcing strict Role-Based Access Control (Employees, IT Agents, Administrators) and a 6-stage state machine for ticket resolution.",
-      description: "A structured, role-aware IT helpdesk platform featuring a 6-stage automated ticket status lifecycle, priority SLA categorization, 10MB diagnostic file attachments, and internal technician notes."
+      problemSolved: "Replaces scattered walk-in and chat requests with one ticketing system that records every request and limits what each user role can do.",
+      architectureSummary: "Users work in a Vue 3 web app connected to a Laravel back end. Access depends on role (Employees, IT Agents, or Administrators), and every ticket moves through six set stages until it is resolved.",
+      description: "An IT helpdesk system where requests move through six ticket stages, are sorted into priority levels with response-time targets, and can include file attachments of up to 10 MB and private technician notes."
     }
   ],
 
   specificationMatrix: [
     {
-      index: "01",
-      domain: "Frontend & UI Architecture",
-      caption: "Reactive client applications, component systems & accessible interfaces",
+      domain: "Frontend Development",
+      caption: "Building the pages and interfaces that users see and use.",
       items: ["Vue.js (Vue 3 / Composition API)", "Nuxt", "Tailwind CSS", "JavaScript (ES6+) / TypeScript", "HTML5 & Semantic CSS3", "Pinia & Vue Router"]
     },
     {
-      index: "02",
-      domain: "Backend, APIs & Machine Learning",
-      caption: "RESTful service design, authentication & anomaly detection microservices",
+      domain: "Backend and Machine Learning",
+      caption: "Building the services that handle data, logins, and anomaly detection.",
       items: ["Laravel", "NestJS", "PHP", "Python", "Flask", "Isolation Forest ML", "RESTful API Architecture"]
     },
     {
-      index: "03",
-      domain: "Data & Cloud Infrastructure",
-      caption: "Relational schema modeling, Linux server administration & edge deployment",
-      items: ["PostgreSQL", "MySQL", "Ubuntu LTS", "Nginx", "Cloudflare", "Railway", "Vercel", "Supabase", "Git / GitHub"]
+      domain: "Databases and Hosting",
+      caption: "Designing databases and hosting web applications.",
+      items: ["PostgreSQL", "MySQL", "Nginx", "Cloudflare", "Railway", "Vercel", "Supabase", "Git / GitHub"]
     },
     {
-      index: "04",
-      domain: "Hardware & Network Engineering",
-      caption: "Physical infrastructure servicing, diagnostics & structured cabling",
-      items: ["PC Assembly & Diagnostics", "OS Deployment (Windows / Linux)", "Computer Hardware Disassembly", "LAN Structured Cabling (TCP/IP, DHCP, DNS)", "TESDA CSS NC II Certified"]
+      domain: "Hardware and Networking",
+      caption: "Computer servicing, diagnostics, and structured network cabling.",
+      items: ["PC Assembly & Diagnostics", "OS Installation (Windows / Linux)", "Computer Hardware Disassembly", "LAN Structured Cabling (TCP/IP, DHCP, DNS)", "TESDA CSS NC II Certified"]
     }
   ],
 
   education: [
     {
       degree: "BS in Information Technology",
-      institution: "Caraga State University - Cabadbaran Campus (CSUCC)",
+      institution: "Caraga State University, Cabadbaran Campus (CSUCC)",
       period: "2022 – 2026",
       honor: "Cum Laude",
-      details: "Specialized in Full-Stack Web Systems, Relational Database Engineering, and Machine Learning integration (Isolation Forest anomaly detection) for campus enterprise systems."
+      details: "Focused on full-stack web development and relational databases. Capstone project: a QR-based attendance system that uses Isolation Forest anomaly detection to flag suspicious scans."
     },
     {
       degree: "Senior High School – TVL-ICT (Computer System Servicing)",
       institution: "Candelaria Institute of Technology - Cabadbaran, Inc.",
       period: "2020 – 2022",
       honor: "With Honors",
-      details: "Intensive technical-vocational training in computer hardware assembly, OS installation, enterprise network cabling, and TESDA CSS NC II competency standards."
+      details: "Technical-vocational training in computer hardware assembly, operating system installation, network cabling, and TESDA CSS NC II competency standards."
     }
   ],
 
@@ -129,19 +124,19 @@ export const profileData = {
     {
       id: "cert-tesda",
       year: "2025",
-      date: "08/19/2025",
+      date: "August 19, 2025",
       issuer: "TESDA",
       fullIssuer: "Technical Education and Skills Development Authority (Philippines)",
       title: "Computer System Servicing NC II (COC 1)",
-      competency: "PC Hardware Assembly, OS Deployment & Systems Configuration",
+      competency: "PC hardware assembly, OS installation, and systems configuration",
       verifyUrl: "Official TESDA Registry",
       imagePath: "/certificates/cert-tesda.png",
-      description: "National Certificate II qualification for COC 1 Level (Install and Configure Computer Systems), verifying hands-on proficiency in PC hardware assembly, diagnostics, and operating system deployment."
+      description: "National Certificate II qualification for COC 1 (Install and Configure Computer Systems), covering PC hardware assembly, diagnostics, and operating system installation."
     },
     {
       id: "cert-mis-ojt",
       year: "2025",
-      date: "12/22/2025",
+      date: "December 22, 2025",
       issuer: "CSUCC MIS Office",
       fullIssuer: "Management Information System Office • Caraga State University (CSUCC)",
       title: "On-the-Job Training (OJT) Certificate of Completion",
@@ -153,54 +148,54 @@ export const profileData = {
     {
       id: "cert-git",
       year: "2025",
-      date: "07/11/2025",
+      date: "July 11, 2025",
       issuer: "Meta (Coursera)",
       fullIssuer: "Meta (via Coursera)",
       title: "Version Control (Git & GitHub)",
-      competency: "Branching Workflows, Pull Requests, Merge Resolution & CI Collaboration",
+      competency: "Branching, pull requests, and merge conflict resolution",
       verifyUrl: "https://coursera.org/verify/ZWZ2HI53A9Y1",
       certNumber: "ZWZ2HI53A9Y1",
       imagePath: "/certificates/cert-git.png",
-      description: "Git command-line workflows, repository branching strategies, pull request reviews, merge conflict resolution, and collaborative software engineering."
+      description: "Covers Git command-line use, branching, pull request reviews, resolving merge conflicts, and working with others on shared code."
     },
     {
       id: "cert-udemy",
       year: "2024",
-      date: "08/26/2024",
+      date: "August 26, 2024",
       issuer: "Udemy",
       fullIssuer: "Udemy (Instructor: Piotr Jura)",
       title: "Master Laravel, Vue 3 & Inertia (VILT Stack)",
-      competency: "Full-Stack Laravel APIs, Vue Composition API & Stateful Authentication",
+      competency: "Full-stack Laravel APIs, Vue 3, and login authentication",
       verifyUrl: "https://ude.my/UC-a9838473-22a9-4a2c-b7f0-29d3bc925773",
       certNumber: "UC-a9838473-22a9-4a2c-b7f0-29d3bc925773",
       imagePath: "/certificates/cert-udemy.png",
-      description: "Comprehensive VILT stack application engineering covering Laravel backend architecture, Vue 3 Composition API, Inertia.js, and policy-based authorization."
+      description: "Covers building full-stack applications with Laravel, Vue 3, and Inertia.js, including user authorization."
     },
     {
       id: "cert-js",
       year: "2024",
-      date: "08/16/2024",
+      date: "August 16, 2024",
       issuer: "Meta (Coursera)",
       fullIssuer: "Meta (via Coursera)",
       title: "Programming with JavaScript",
-      competency: "Asynchronous JS, ES6+ Modules, DOM Manipulation & Unit Testing with Jest",
+      competency: "Modern JavaScript, DOM manipulation, and unit testing with Jest",
       verifyUrl: "https://coursera.org/verify/KMVOLI7V7WI7",
       certNumber: "KMVOLI7V7WI7",
       imagePath: "/certificates/cert-js.png",
-      description: "Core and advanced JavaScript engineering including functional and object-oriented paradigms, asynchronous promises, DOM manipulation, and unit testing."
+      description: "Covers core and advanced JavaScript, including functional and object-oriented programming, promises, DOM manipulation, and unit testing."
     },
     {
       id: "cert-frontend",
       year: "2024",
-      date: "07/19/2024",
+      date: "July 19, 2024",
       issuer: "Meta (Coursera)",
       fullIssuer: "Meta (via Coursera)",
       title: "Introduction to Front-End Development",
-      competency: "Semantic HTML5, Responsive CSS Grid/Flexbox & UI Component Architecture",
+      competency: "Semantic HTML5, responsive CSS layouts, and user interface components",
       verifyUrl: "https://coursera.org/verify/H6UKDMT3GEK4",
       certNumber: "H6UKDMT3GEK4",
       imagePath: "/certificates/cert-frontend.png",
-      description: "Core web technologies, responsive layout engineering, accessibility fundamentals, and modern browser rendering pipelines."
+      description: "Covers core web technologies, responsive layouts, accessibility basics, and how browsers display web pages."
     }
   ],
 
